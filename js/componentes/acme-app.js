@@ -4,9 +4,10 @@ const VISTAS = {
     login: "vista-login",
     usuarios: "vista-usuarios",
     examenes: "vista-examenes",
+    resultados: "vista-resultados",
 };
 
-const VISTAS_PRIVADAS = ["usuarios", "examenes"];
+const VISTAS_PRIVADAS = ["usuarios", "examenes","resultados"];
 
 class AcmeApp extends HTMLElement {
     connectedCallback() {

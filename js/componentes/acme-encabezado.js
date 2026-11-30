@@ -34,7 +34,9 @@ class AcmeEncabezado extends HTMLElement {
         } else {
             privado.innerHTML = `
         <button type="button" class="barra__enlace" data-vista="examenes">Gestión de exámenes</button>
-        <button type="button" class="barra__enlace" data-vista="usuarios">Usuarios</button>`;
+        <button type="button" class="barra__enlace" data-vista="usuarios">Usuarios</button> 
+        <button type="button" class="barra__enlace" data-vista="resultados">Resultados</button>`;
+        
 
             zonaUsuario.append(crearElemento("span", ["barra__nombre"], usuario.nombre));
             zonaUsuario.insertAdjacentHTML(
