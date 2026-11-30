@@ -138,6 +138,35 @@ class VistaCatalogo extends HTMLElement {
         }
 
         const estudiante = { identificacion: datos["c-identificacion"], nombre: datos["c-nombre"] };
+
+        /*Ejercicio 2: no repetir un examen
+
+    Situación: la escuela no quiere que un estudiante presente dos veces el mismo examen.
+
+    Requisitos
+
+    R1. Si una persona con la misma identificación ya presentó ese examen, no la deja empezar.
+    R2. Le muestra un aviso: "Ya presentaste este examen."
+    R3. Sí puede presentar otros exámenes, y otra persona sí puede presentar ese mismo.
+
+    Este es de la receta 3 (cambiar un comportamiento): no se crea nada nuevo, se agrega una validación en el lugar correcto.
+
+    Plan
+
+    Encontrar dónde empieza un examen ← empezamos aquí
+    Buscar si ya existe un resultado de esa persona en ese examen
+    Si existe: avisar y detener
+    Probar los tres casos*/
+        // ¿Esta persona ya presentó este examen?
+        const yaPresento = leerLista(CLAVES.resultados).find(
+            (resultado) => resultado.examenId === examenId && resultado.identificacion === estudiante.identificacion
+        );
+
+        if (yaPresento !== undefined) {
+            avisar("Ya presentaste este examen.", "alerta");
+            return;
+        }
+
         sessionStorage.setItem("acme_ultimo_estudiante", JSON.stringify(estudiante));
 
         if (intentoActual !== null) {
