@@ -18,6 +18,34 @@ class VistaExamenes extends HTMLElement {
         this.idEditando = null;
         this.preguntas = [];
     }
+    /*Ejercicio 3: agregar un campo nuevo
+
+Es de los más probables en un examen: "agregue el campo X al módulo Y". Usa la receta 1.
+
+Situación: la escuela quiere saber de qué materia es cada examen.
+
+Requisitos
+
+R1. El formulario de exámenes tiene un campo "Materia".
+R2. Es obligatorio: si está vacío, muestra "Escribe la materia." debajo del campo.
+R3. Se guarda junto con el examen.
+R4. Al editar un examen, el campo se llena con su materia. Al limpiar, se vacía.
+R5. La tabla de exámenes muestra una columna "Materia".
+
+1. connectedCallback()   ${campoHTML("ex-materia", "Materia", "text")} 
+2. busca el método guardar y el objeto datos: materia: document.getElementById("ex-materia").value.trim(),
+3. busca el método validarDatos(datos  if (datos.materia === "") {
+  marcarError("ex-materia", "Escribe la materia.");
+  valido = false;
+}
+4. llenarlo al editar y vaciarlo al limpiar editar(id), document.getElementById("ex-materia").value = examen.materia !== undefined ? examen.materia : "";
+limpiarFormulario() preguntas agregar "ex-materia"
+5. mostrar la materia en la tabla
+. El título de la columna, en el <thead> de connectedCallback(). Ponlo después de "Título": <th>Materia</th>
+El colspan de la tabla vacía, en pintarTabla(). Antes había 7 columnas, ahora hay 8: celda.setAttribute("colspan", "8");   // antes "7"
+El dato de cada fila, en el for...of de pintarTabla(). Agrega materia a la desestructuración y al arreglo datos, en el mismo orden que el <thead>:
+["Materia", materia !== undefined ? materia : "—"], antes del for earch const agregar materia
+*/
 
     connectedCallback() {
         this.innerHTML = `
@@ -36,7 +64,7 @@ class VistaExamenes extends HTMLElement {
           <table class="tabla">
             <thead>
               <tr>
-                <th>Código</th><th>Título</th><th>Tiempo</th><th>Aprobación</th><th>Preguntas</th><th>Intentos</th><th>Acciones</th>
+                <th>Código</th><th>Título</th><th>Materia</th><th>Tiempo</th><th>Aprobación</th><th>Preguntas</th><th>Intentos</th><th>Acciones</th>
               </tr>
             </thead>
             <tbody id="tabla-examenes"></tbody>
@@ -50,6 +78,7 @@ class VistaExamenes extends HTMLElement {
           <div class="formulario formulario--rejilla">
             ${campoHTML("ex-codigo", "Código", "text")}
             ${campoHTML("ex-titulo", "Título", "text")}
+            ${campoHTML("ex-materia", "Materia", "text")}  
             ${campoHTML("ex-tiempo", "Tiempo (minutos)", "number")}
             ${campoHTML("ex-aprobacion", "Porcentaje de aprobación", "number")}
             <div class="campo campo--completo">
@@ -101,14 +130,14 @@ class VistaExamenes extends HTMLElement {
         if (examenes.length === 0) {
             const fila = crearElemento("tr");
             const celda = crearElemento("td", ["tabla__vacia"], "Aún no hay exámenes. Crea el primero con el formulario.");
-            celda.setAttribute("colspan", "7");
+            celda.setAttribute("colspan", "8");
             fila.append(celda);
             this.cuerpoTabla.append(fila);
             return;
         }
 
         for (const examen of examenes) {
-            const { id, codigo, titulo, tiempo, aprobacion, preguntas } = examen;
+            const { id, codigo, titulo, materia,tiempo, aprobacion, preguntas } = examen;
             const intentos = resultados.filter((r) => r.examenId === id).length;
 
             const fila = crearElemento("tr");
@@ -118,6 +147,7 @@ class VistaExamenes extends HTMLElement {
             const datos = [
                 ["Código", codigo],
                 ["Título", titulo],
+                ["Materia", materia !== undefined ? materia : "—"], 
                 ["Tiempo", tiempo + " min"],
                 ["Aprobación", aprobacion + "%"],
                 ["Preguntas", preguntas.length],
@@ -298,6 +328,7 @@ class VistaExamenes extends HTMLElement {
         this.idEditando = id;
         document.getElementById("ex-codigo").value = examen.codigo;
         document.getElementById("ex-titulo").value = examen.titulo;
+        document.getElementById("ex-materia").value = examen.materia !== undefined ? examen.materia : "";
         document.getElementById("ex-tiempo").value = examen.tiempo;
         document.getElementById("ex-aprobacion").value = examen.aprobacion;
         document.getElementById("ex-descripcion").value = examen.descripcion;
@@ -318,7 +349,7 @@ class VistaExamenes extends HTMLElement {
     limpiarFormulario() {
         this.idEditando = null;
         this.preguntas = [];
-        ["ex-codigo", "ex-titulo", "ex-tiempo", "ex-aprobacion", "ex-descripcion"].forEach((idInput) => {
+        ["ex-codigo", "ex-titulo", "ex-materia","ex-tiempo", "ex-aprobacion", "ex-descripcion"].forEach((idInput) => {
             document.getElementById(idInput).value = "";
         });
         this.querySelector("#titulo-form-examen").textContent = "Nuevo examen";
@@ -343,6 +374,11 @@ class VistaExamenes extends HTMLElement {
         }
         if (datos.titulo.length < 3) {
             marcarError("ex-titulo", "Escribe un título (mínimo 3 caracteres).");
+            valido = false;
+        }
+
+        if (datos.materia === "") {
+            marcarError("ex-materia", "Escribe la materia.");
             valido = false;
         }
         // Number("") es 0 y Number("abc") es NaN: ambos casos se rechazan
@@ -394,6 +430,7 @@ class VistaExamenes extends HTMLElement {
         const datos = {
             codigo: document.getElementById("ex-codigo").value.trim().toUpperCase(),
             titulo: document.getElementById("ex-titulo").value.trim(),
+            materia: document.getElementById("ex-materia").value.trim(),
             tiempo: Number(document.getElementById("ex-tiempo").value),
             aprobacion: Number(document.getElementById("ex-aprobacion").value),
             descripcion: document.getElementById("ex-descripcion").value.trim(),
