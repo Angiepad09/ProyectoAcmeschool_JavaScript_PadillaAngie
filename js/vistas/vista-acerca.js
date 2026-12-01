@@ -40,10 +40,10 @@ Agregar fila this.cuerpoTabla.append(fila);
 
 CASO 3: Mostrar tarjetas
 Leer datos const examenes =leerLista(CLAVES.examenes);
-recorrer examenes.forEach((examen) => {
+recorrer examenes.forEach((examen) => { 
 crear tarjeta const tarjeta = crearElemento("article",["tarjeta"]);
 Agregar contenido tarjeta.append(crearElemento("h2",undefined,examen.titulo));
-Pintar this.lista.append(tarjeta);
+Pintar this.lista.append(tarjeta);, dentro del foreach
 
 
 CASO 4: Mostrar estadísticas
