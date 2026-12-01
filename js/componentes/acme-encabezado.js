@@ -20,6 +20,7 @@ class AcmeEncabezado extends HTMLElement {
           <button type="button" class="barra__menu" data-accion="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
           <nav class="barra__nav" aria-label="Navegación principal">
             <button type="button" class="barra__enlace" data-vista="catalogo">Presentar examen</button>
+            <button type="button" class="barra__enlace" data-vista="acerca">Acerca de</button>
             <div class="barra__privado"></div>
             <div class="barra__usuario"></div>
           </nav>
